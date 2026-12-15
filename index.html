@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Lead + Viewing Automation — Issam</title>
+<meta name="description" content="Real estate lead scoring, property matching, viewing booking and WhatsApp/email reminders in English and Arabic. Built by Issam, AI automation & e-commerce specialist.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07140f;--card:#0d2018;--card2:#10291e;--line:#1e3d2e;--text:#eef7f1;--muted:#a9c4b4;--green:#35e08a;--green2:#18b96e;--amber:#ffc24d;--red:#ff6b6b;--blue:#5ec8ff}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#14532d55,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.08;margin:0 0 10px}
+h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:680px;line-height:1.55;margin:0}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;color:var(--green);font-weight:700;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 40px #0006}
+.card h2{margin:0 0 6px;font-size:20px}
+.card p.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;background:#081a12;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 13px;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px}
+.primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;width:100%;margin-top:18px}
+.ghost{background:#0a1f16;color:var(--text);border:1px solid var(--line)}
+.small{padding:9px 13px;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center;color:var(--muted);font-size:13px;font-weight:700;transition:.3s}
+.step .ic{font-size:22px;display:block;margin-bottom:5px}
+.step.on{border-color:var(--green);color:var(--text);box-shadow:0 0 0 1px var(--green) inset}
+.score{display:flex;align-items:center;gap:16px;background:#081a12;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;flex:0 0 auto;background:conic-gradient(var(--green) 0deg,#173527 0deg)}
+.ring i{width:66px;height:66px;border-radius:50%;background:#081a12;display:grid;place-items:center;font-style:normal}
+.tag{display:inline-block;border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px}
+.hot{background:#3a1414;color:#ff9a9a}.warm{background:#3a2c10;color:var(--amber)}.cold{background:#10283a;color:var(--blue)}
+ul.reasons{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.6;font-size:14px}
+.prop{border:1px solid var(--line);background:#081a12;border-radius:14px;padding:14px;margin-bottom:10px}
+.prop b{font-size:16px}.prop .meta{color:var(--muted);font-size:14px;line-height:1.55;margin-top:4px}
+.match{float:right;color:var(--green);font-weight:900}
+.tabs{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.tab{background:#0a1f16;border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:999px;font-size:13px}
+.tab.on{color:#04150c;background:var(--green);border-color:var(--green)}
+pre{white-space:pre-wrap;background:#081a12;border:1px solid var(--line);border-radius:14px;padding:15px;line-height:1.6;font-family:inherit;font-size:14.5px;margin:0;min-height:130px}
+pre[dir=rtl]{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:26px;display:block}.stat span{color:var(--muted);font-size:13px;font-weight:700}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;min-height:120px}
+.col h3{margin:0 0 10px;font-size:14px;color:var(--green)}
+.lead{background:#081a12;border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px;font-size:13.5px;line-height:1.5}
+.lead b{display:block;font-size:14.5px}.lead span{color:var(--muted)}
+.lead button{margin-top:8px;width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{color:var(--muted);text-align:center;margin-top:34px;font-size:14px;line-height:1.7}
+footer a{color:var(--green)}
+.empty{color:var(--muted);font-size:14px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.pipe{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.pipe{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Real Estate Lead + <span>Viewing Automation</span></h1>
+    <p class="sub">A buyer or renter inquiry comes in — the workflow scores the lead hot, warm or cold, matches sample properties, books a viewing slot, and prepares a WhatsApp / email reminder in English and Arabic. No lead sits forgotten.</p>
+  </div>
+  <div class="badge">🏠 Live demo by Issam</div>
+</header>
+
+<div class="steps" id="steps">
+  <div class="step"><span class="ic">📥</span>Lead captured</div>
+  <div class="step"><span class="ic">🎯</span>Scored</div>
+  <div class="step"><span class="ic">🏘️</span>Properties matched</div>
+  <div class="step"><span class="ic">📅</span>Viewing + reminder</div>
+</div>
+
+<div class="grid">
+<section class="card">
+  <h2>New lead</h2>
+  <p class="hint">Fill the inquiry like it arrived from a portal, Facebook, WhatsApp or your website — then run the automation.</p>
+  <div class="row">
+    <div><label>Full name</label><input id="name" value="Sara Ahmed"></div>
+    <div><label>Email / WhatsApp</label><input id="contact" value="+212 6 00 00 00 00"></div>
+  </div>
+  <div class="row">
+    <div><label>I want to</label><select id="intent"><option value="buy">Buy</option><option value="rent">Rent</option></select></div>
+    <div><label>Property type</label><select id="type"><option>Apartment</option><option>Villa</option><option>Studio</option><option>Penthouse</option><option>Office</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Preferred area</label><select id="area"><option>Anfa, Casablanca</option><option>Maârif, Casablanca</option><option>Ain Diab, Casablanca</option><option>Agdal, Rabat</option><option>Guéliz, Marrakech</option><option>Marina, Dubai</option><option>Downtown, Dubai</option></select></div>
+    <div><label>Rooms</label><select id="rooms"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5+</option></select></div>
+  </div>
+  <div class="row3">
+    <div><label>Budget</label><input id="budget" type="number" min="0" value="1800000"></div>
+    <div><label>Currency</label><select id="currency"><option>MAD</option><option>AED</option><option>USD</option><option>EUR</option></select></div>
+    <div><label>Timeline</label><select id="timeline"><option value="now">Ready now</option><option value="month">Within 1 month</option><option value="quarter">1–3 months</option><option value="browsing">Just browsing</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Financing</label><select id="finance"><option value="cash">Cash ready</option><option value="preapproved">Loan pre-approved</option><option value="loan">Loan not started</option><option value="unknown">Not sure yet</option></select></div>
+    <div><label>Source</label><select id="source"><option>Website</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Property portal</option><option>Referral</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Viewing day</label><input id="vdate" type="date"></div>
+    <div><label>Viewing time</label><select id="vtime"><option>10:00</option><option>11:30</option><option selected>15:00</option><option>16:30</option><option>18:00</option></select></div>
+  </div>
+  <label>Message</label>
+  <textarea id="message" rows="3">Looking for a bright 3-room apartment near schools, ready to move this month.</textarea>
+  <button class="primary" id="run">▶ Run automation</button>
+</section>
+
+<section class="card">
+  <h2>Automation result</h2>
+  <p class="hint">Score, matched properties, booked viewing and the reminder draft appear here.</p>
+  <div id="result"><p class="empty">Run the automation to score the lead, match properties and book the viewing.</p></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="wa">WhatsApp EN</button>
+    <button class="tab" data-tab="ar">WhatsApp عربي</button>
+    <button class="tab" data-tab="email">Email EN</button>
+  </div>
+  <pre id="draft">Your reminder draft will appear here.</pre>
+  <div class="actions">
+    <button class="ghost small" id="copy">📋 Copy reminder</button>
+    <button class="ghost small" id="samples">Load sample leads</button>
+    <button class="ghost small" id="export">⬇ Export CSV</button>
+    <button class="ghost small" id="clear">Clear pipeline</button>
+  </div>
+</section>
+</div>
+
+<div class="stats">
+  <div class="stat"><b id="sTotal">0</b><span>Total leads</span></div>
+  <div class="stat"><b id="sHot">0</b><span>🔥 Hot</span></div>
+  <div class="stat"><b id="sWarm">0</b><span>Warm</span></div>
+  <div class="stat"><b id="sCold">0</b><span>Cold</span></div>
+  <div class="stat"><b id="sView">0</b><span>Viewings booked</span></div>
+</div>
+
+<section class="card">
+  <h2>Pipeline dashboard</h2>
+  <p class="hint">Hot leads land in Qualified with a viewing booked, warm in Contacted, cold in New. Move leads forward as they progress.</p>
+  <div class="pipe" id="pipe"></div>
+</section>
+
+<footer>
+  Built by <b>Issam</b> — AI automation &amp; e-commerce specialist.<br>
+  <a href="https://issamzedka.github.io/issam-services/">Portfolio</a> · <a href="https://github.com/IssamZedKa">GitHub</a> · <a href="https://www.fiverr.com/issam_zedka">Fiverr</a>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(n,c)=>new Intl.NumberFormat('en-US').format(Math.round(n))+' '+c;
+
+const PROPERTIES=[
+ {id:'P-101',title:'Bright 3-Room Apartment, Anfa',type:'Apartment',area:'Anfa, Casablanca',rooms:3,size:118,price:1750000,rent:9500,cur:'MAD',features:'Balcony · Elevator · Parking'},
+ {id:'P-102',title:'Modern 2-Room Apartment, Maârif',type:'Apartment',area:'Maârif, Casablanca',rooms:2,size:84,price:1280000,rent:7200,cur:'MAD',features:'Furnished option · Near tramway'},
+ {id:'P-103',title:'Sea-View Penthouse, Ain Diab',type:'Penthouse',area:'Ain Diab, Casablanca',rooms:4,size:210,price:4600000,rent:24000,cur:'MAD',features:'Terrace · Ocean view · 2 parking'},
+ {id:'P-104',title:'Family Villa with Garden, Anfa',type:'Villa',area:'Anfa, Casablanca',rooms:5,size:340,price:7900000,rent:38000,cur:'MAD',features:'Garden · Pool · Quiet street'},
+ {id:'P-105',title:'Cosy Studio, Guéliz',type:'Studio',area:'Guéliz, Marrakech',rooms:1,size:46,price:690000,rent:4200,cur:'MAD',features:'Furnished · City centre'},
+ {id:'P-106',title:'3-Room Apartment, Agdal',type:'Apartment',area:'Agdal, Rabat',rooms:3,size:112,price:1690000,rent:8900,cur:'MAD',features:'Near schools · Sunny living room'},
+ {id:'P-107',title:'Marina 2-Room Apartment, Dubai',type:'Apartment',area:'Marina, Dubai',rooms:2,size:96,price:1450000,rent:7800,cur:'AED',features:'Marina view · Gym · Pool'},
+ {id:'P-108',title:'Downtown 3-Room Apartment, Dubai',type:'Apartment',area:'Downtown, Dubai',rooms:3,size:141,price:2650000,rent:14500,cur:'AED',features:'Burj view · Concierge'},
+ {id:'P-109',title:'Office Space, Maârif',type:'Office',area:'Maârif, Casablanca',rooms:4,size:130,price:2100000,rent:13000,cur:'MAD',features:'Meeting room · Fibre internet'}
+];
+const STAGES=['New','Contacted','Qualified','Viewing','Won'];
+let leads=[],drafts={wa:'',ar:'',email:''},activeTab='wa';
+
+function scoreLead(l){
+  let s=0;const r=[];
+  const budget=l.budget||0;
+  if(l.intent==='buy'){ if(budget>=1500000){s+=30;r.push('Strong buying budget')} else if(budget>=800000){s+=22;r.push('Realistic buying budget')} else if(budget>0){s+=10;r.push('Budget below most listings')} else r.push('No budget shared'); }
+  else { if(budget>=8000){s+=30;r.push('Strong rental budget')} else if(budget>=4500){s+=22;r.push('Realistic rental budget')} else if(budget>0){s+=10;r.push('Tight rental budget')} else r.push('No budget shared'); }
+  if(l.timeline==='now'){s+=25;r.push('Ready to move now')} else if(l.timeline==='month'){s+=18;r.push('Moving within a month')} else if(l.timeline==='quarter'){s+=10;r.push('Moving in 1–3 months')} else r.push('Just browsing');
+  if(l.finance==='cash'){s+=20;r.push('Cash ready')} else if(l.finance==='preapproved'){s+=16;r.push('Loan pre-approved')} else if(l.finance==='loan'){s+=6;r.push('Loan not started')} else r.push('Financing unclear');
+  if(l.area&&l.type){s+=10;r.push('Clear area + property type')}
+  if(l.contact&&l.contact.trim().length>=6){s+=10;r.push('Reachable contact details')}
+  if(l.message&&l.message.trim().length>=20){s+=5;r.push('Detailed message')}
+  s=Math.min(100,s);
+  const label=s>=70?'Hot':s>=40?'Warm':'Cold';
+  const stage=s>=70?'Qualified':s>=40?'Contacted':'New';
+  const next=s>=70?'Book viewing today + send matches now':s>=40?'Send matches, follow up in 24h':'Nurture with new listings weekly';
+  return {score:s,label,stage,next,reasons:r};
+}
+function matchProperties(l){
+  return PROPERTIES.map(p=>{
+    let m=0;const price=l.intent==='rent'?p.rent:p.price;
+    if(p.area===l.area)m+=35; else if(p.area.split(', ')[1]===l.area.split(', ')[1])m+=15;
+    if(p.type===l.type)m+=25;
+    if(p.rooms===l.rooms)m+=20; else if(Math.abs(p.rooms-l.rooms)===1)m+=10;
+    if(l.budget>0&&price<=l.budget)m+=20; else if(l.budget>0&&price<=l.budget*1.15)m+=10;
+    return {...p,match:m,shownPrice:price};
+  }).filter(p=>p.match>=40).sort((a,b)=>b.match-a.match).slice(0,3);
+}
+function buildDrafts(l,top){
+  const when=l.vdate?new Date(l.vdate+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'the agreed day';
+  const prop=top?top.title:'your matched property';
+  const price=top?money(top.shownPrice,top.cur)+(l.intent==='rent'?' / month':''):'';
+  drafts.wa=`Hi ${l.name} 👋\n\nYour viewing is booked ✅\n🏠 ${prop}${price?' — '+price:''}\n📍 ${top?top.area:l.area}\n📅 ${when} at ${l.vtime}\n\nI'll meet you at the entrance. Please reply YES to confirm, or tell me if you need another time.\n\n— Issam`;
+  drafts.ar=`مرحباً ${l.name} 👋\n\nتم حجز موعد المعاينة ✅\n🏠 ${prop}${price?' — '+price:''}\n📍 ${top?top.area:l.area}\n📅 ${when} على الساعة ${l.vtime}\n\nسأنتظرك عند المدخل. المرجو الرد بـ "نعم" للتأكيد، أو أخبرني إذا أردت وقتاً آخر.\n\n— عصام`;
+  drafts.email=`Subject: Viewing booked — ${prop} (${when}, ${l.vtime})\n\nHi ${l.name},\n\nThank you for your inquiry. Based on your budget (${money(l.budget,l.currency)}), preferred area (${l.area}) and ${l.rooms} rooms, I matched the best options for you.\n\nYour viewing is booked:\n- Property: ${prop}${price?' — '+price:''}\n- Area: ${top?top.area:l.area}\n- Date: ${when} at ${l.vtime}\n\nPlease reply to confirm, or let me know a better time. I can also send more matching listings.\n\nBest regards,\nIssam`;
+}
+function renderDraft(){
+  const d=$('draft');d.textContent=drafts[activeTab]||'Your reminder draft will appear here.';
+  d.dir=activeTab==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===activeTab));
+}
+function renderPipeline(){
+  $('sTotal').textContent=leads.length;
+  $('sHot').textContent=leads.filter(l=>l.label==='Hot').length;
+  $('sWarm').textContent=leads.filter(l=>l.label==='Warm').length;
+  $('sCold').textContent=leads.filter(l=>l.label==='Cold').length;
+  $('sView').textContent=leads.filter(l=>l.stage==='Viewing'||l.stage==='Won').length;
+  $('pipe').innerHTML=STAGES.map(st=>{
+    const items=leads.map((l,i)=>({...l,i})).filter(l=>l.stage===st);
+    return `<div class="col"><h3>${st} (${items.length})</h3>${items.length?items.map(l=>`
+      <div class="lead"><b>${esc(l.name)}</b>
+      <span>${l.intent==='rent'?'Rent':'Buy'} · ${esc(l.area)} · ${l.rooms} rooms<br>${money(l.budget,l.currency)} · Score ${l.score} ${l.label==='Hot'?'🔥':''}<br>📅 ${esc(l.vdate||'—')} ${esc(l.vtime)}</span>
+      ${st!=='Won'?`<button class="ghost small" onclick="moveLead(${l.i})">Move →</button>`:''}</div>`).join(''):'<p class="empty">No leads</p>'}</div>`;
+  }).join('');
+}
+window.moveLead=i=>{const idx=STAGES.indexOf(leads[i].stage);if(idx<STAGES.length-1)leads[i].stage=STAGES[idx+1];renderPipeline();};
+function animateSteps(done){
+  const steps=[...document.querySelectorAll('.step')];steps.forEach(s=>s.classList.remove('on'));
+  steps.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');if(navigator.vibrate)navigator.vibrate(15);if(i===steps.length-1&&done)done();},i*320));
+}
+function runAutomation(lead){
+  const scored=scoreLead(lead),matches=matchProperties(lead);
+  const full={...lead,...scored,matches:matches.map(m=>m.id).join(' ')};
+  if(scored.label==='Hot')full.stage='Viewing';
+  leads.unshift(full);buildDrafts(full,matches[0]);renderDraft();renderPipeline();
+  const deg=scored.score*3.6;
+  $('result').innerHTML=`
+    <div class="score"><div class="ring" style="background:conic-gradient(var(--green) ${deg}deg,#173527 ${deg}deg)"><i>${scored.score}</i></div>
+    <div><span class="tag ${scored.label.toLowerCase()}">${scored.label==='Hot'?'🔥 ':''}${scored.label} lead</span>
+    <div style="margin-top:8px;font-weight:800">${esc(lead.name)} — ${lead.intent==='rent'?'Rent':'Buy'} in ${esc(lead.area)}</div>
+    <div style="color:var(--muted);font-size:14px;margin-top:3px">Next action: ${esc(scored.next)} · Stage: ${esc(full.stage)}</div>
+    <ul class="reasons">${scored.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div>
+    <h3 style="margin:6px 0 10px">Matched properties</h3>
+    ${matches.length?matches.map(p=>`<div class="prop"><span class="match">${p.match}% match</span><b>${esc(p.title)}</b>
+      <div class="meta">📍 ${esc(p.area)} · ${p.rooms} rooms · ${p.size} m² · ${esc(p.features)}<br>
+      💰 ${money(p.shownPrice,p.cur)}${lead.intent==='rent'?' / month':''} · Ref ${p.id}</div></div>`).join(''):'<p class="empty">No strong match in sample listings — send closest options and ask about flexibility.</p>'}
+    <div class="prop"><b>📅 Viewing booked</b><div class="meta">${esc(lead.vdate||'Date to confirm')} at ${esc(lead.vtime)} — reminder draft ready below (EN / عربي).</div></div>`;
+}
+function readForm(){
+  return {name:$('name').value.trim()||'Lead',contact:$('contact').value.trim(),intent:$('intent').value,type:$('type').value,
+  area:$('area').value,rooms:+$('rooms').value,budget:+$('budget').value||0,currency:$('currency').value,
+  timeline:$('timeline').value,finance:$('finance').value,source:$('source').value,
+  vdate:$('vdate').value,vtime:$('vtime').value,message:$('message').value.trim()};
+}
+$('vdate').value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+$('run').onclick=()=>animateSteps(()=>runAutomation(readForm()));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{activeTab=t.dataset.tab;renderDraft();});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(drafts[activeTab]);$('copy').textContent='✅ Copied';}catch(e){const ta=document.createElement('textarea');ta.value=drafts[activeTab];document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='✅ Copied';}setTimeout(()=>$('copy').textContent='📋 Copy reminder',1600);};
+$('samples').onclick=()=>{
+  const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10);
+  [{name:'Omar Benali',contact:'+212 6 11 11 11 11',intent:'rent',type:'Apartment',area:'Maârif, Casablanca',rooms:2,budget:7500,currency:'MAD',timeline:'month',finance:'cash',source:'Facebook',vdate:d,vtime:'11:30',message:'Need a 2-room near tramway for work.'},
+   {name:'Lina Martin',contact:'lina@example.com',intent:'buy',type:'Apartment',area:'Agdal, Rabat',rooms:3,budget:900000,currency:'MAD',timeline:'quarter',finance:'loan',source:'Property portal',vdate:d,vtime:'16:30',message:'First home, comparing areas.'},
+   {name:'Tom Becker',contact:'',intent:'buy',type:'Villa',area:'Anfa, Casablanca',rooms:5,budget:0,currency:'MAD',timeline:'browsing',finance:'unknown',source:'Website',vdate:d,vtime:'10:00',message:'Just looking.'}
+  ].forEach(l=>{const s=scoreLead(l);leads.unshift({...l,...s,stage:s.label==='Hot'?'Viewing':s.stage,matches:matchProperties(l).map(m=>m.id).join(' ')});});
+  renderPipeline();
+};
+$('clear').onclick=()=>{leads=[];renderPipeline();};
+$('export').onclick=()=>{
+  const head=['Name','Contact','Intent','Type','Area','Rooms','Budget','Currency','Timeline','Financing','Source','Score','Label','Stage','Viewing date','Viewing time','Matched properties','Message'];
+  const rows=leads.map(l=>[l.name,l.contact,l.intent,l.type,l.area,l.rooms,l.budget,l.currency,l.timeline,l.finance,l.source,l.score,l.label,l.stage,l.vdate,l.vtime,l.matches,l.message]);
+  const csv='\ufeff'+[head,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='real-estate-leads.csv';a.click();URL.revokeObjectURL(a.href);
+};
+renderPipeline();
+</script>
+</body>
+</html>
