@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real Estate Lead + Viewing Automation — Issam</title>
 <meta name="description" content="Real estate lead scoring, property matching, viewing booking and WhatsApp/email reminders in English and Arabic. Built by Issam, AI automation & e-commerce specialist.">
-<meta property="og:type" content="website"> <meta property="og:title" content="Real Estate Lead + Viewing Automation — Issam"> <meta property="og:description" content="Real estate lead scoring, property matching, viewing booking and WhatsApp/email reminders in English and Arabic."> <meta property="og:url" content="https://issamzedka.github.io/real-estate-lead-viewing/"> <meta property="og:image" content="https://issamzedka.github.io/real-estate-lead-viewing/cover.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:image" content="https://issamzedka.github.io/real-estate-lead-viewing/cover.jpg"> <style>
+<style>
 *{box-sizing:border-box}
 :root{--bg:#07140f;--card:#0d2018;--card2:#10291e;--line:#1e3d2e;--text:#eef7f1;--muted:#a9c4b4;--green:#35e08a;--green2:#18b96e;--amber:#ffc24d;--red:#ff6b6b;--blue:#5ec8ff}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#14532d55,transparent),var(--bg);color:var(--text)}
@@ -61,10 +61,29 @@ footer a{color:var(--green)}
 .empty{color:var(--muted);font-size:14px;line-height:1.6}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.pipe{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.row,.row3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.pipe{grid-template-columns:1fr}}
-</style>
-</head>
+*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}</style>
+<meta property="og:image" content="https://issamzedka.github.io/real-estate-lead-viewing/cover.jpg"><style>
+/* i18n flag switcher */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin:0 0 14px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #1e4630;border-radius:999px;padding:3px;background:rgba(10,29,19,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#a9c4b2;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto}
+.lang button:hover{color:var(--accent,var(--green,#35d07f))}
+.lang button[aria-pressed="true"]{background:var(--accent,var(--green,#35d07f));color:#04140a}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi .k,[dir="rtl"] label{letter-spacing:0}
+th,td{text-align:start}
+td:last-child{text-align:end}
+[dir="rtl"] .match{float:left}
+[dir="rtl"] .tl{padding:0 4px 18px 0}
+[dir="rtl"] .tl:before{left:auto;right:13px}
+[dir="rtl"] ul.reasons{padding-left:0;padding-right:18px}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="date"]{direction:ltr;text-align:left}
+[dir="rtl"] .logo,[dir="rtl"] .price,[dir="rtl"] .total,[dir="rtl"] .kpi .v,[dir="rtl"] .stat b{direction:ltr;unicode-bidi:embed}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}.langbar{justify-content:center}}
+</style></head>
 <body>
-<div class="wrap">
+<div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-sitelang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-sitelang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-sitelang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div>
 <header>
   <div>
     <h1>Real Estate Lead + <span>Viewing Automation</span></h1>
@@ -274,6 +293,145 @@ $('export').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='real-estate-leads.csv';a.click();URL.revokeObjectURL(a.href);
 };
 renderPipeline();
+window.__zedkaRerender=function(){renderPipeline();renderDraft();};
+</script>
+
+<script>
+(function(){
+var I18N={"fr": {"Real Estate Lead +": "Prospects immobiliers +", "Viewing Automation": "visites automatisées", "A buyer or renter inquiry comes in — the workflow scores the lead hot, warm or cold, matches sample properties, books a viewing slot, and prepares a WhatsApp / email reminder in English and Arabic. No lead sits forgotten.": "Une demande d'achat ou de location arrive — le flux évalue le prospect (chaud, tiède ou froid), lui propose des biens adaptés, réserve un créneau de visite et prépare un rappel WhatsApp / e-mail en anglais et en arabe. Aucun prospect ne tombe dans l'oubli.", "🏠 Live demo by Issam": "🏠 Démo en direct par Issam", "Lead captured": "Prospect enregistré", "Scored": "Évalué", "Properties matched": "Biens proposés", "Viewing + reminder": "Visite + rappel", "New lead": "Nouveau prospect", "Fill the inquiry like it arrived from a portal, Facebook, WhatsApp or your website — then run the automation.": "Saisissez la demande comme si elle venait d'un portail, de Facebook, de WhatsApp ou de votre site — puis lancez l'automatisation.", "Full name": "Nom complet", "Email / WhatsApp": "E-mail / WhatsApp", "I want to": "Je souhaite", "Buy": "Acheter", "Rent": "Louer", "Property type": "Type de bien", "Apartment": "Appartement", "Villa": "Villa", "Studio": "Studio", "Penthouse": "Penthouse", "Office": "Bureau", "Preferred area": "Quartier souhaité", "Rooms": "Pièces", "Budget": "Budget", "Currency": "Devise", "Timeline": "Délai", "Ready now": "Prêt dès maintenant", "Within 1 month": "Sous 1 mois", "1–3 months": "1 à 3 mois", "Just browsing": "Simple consultation", "Financing": "Financement", "Cash ready": "Fonds disponibles", "Loan pre-approved": "Prêt pré-approuvé", "Loan not started": "Prêt pas encore entamé", "Not sure yet": "Pas encore décidé", "Source": "Source", "Website": "Site web", "Property portal": "Portail immobilier", "Referral": "Recommandation", "Viewing day": "Jour de visite", "Viewing time": "Heure de visite", "Message": "Message", "Looking for a bright 3-room apartment near schools, ready to move this month.": "Je cherche un appartement lumineux de 3 pièces près des écoles, prêt à emménager ce mois-ci.", "▶ Run automation": "▶ Lancer l'automatisation", "Automation result": "Résultat de l'automatisation", "Score, matched properties, booked viewing and the reminder draft appear here.": "Le score, les biens proposés, la visite réservée et le brouillon de rappel s'affichent ici.", "Run the automation to score the lead, match properties and book the viewing.": "Lancez l'automatisation pour évaluer le prospect, proposer des biens et réserver la visite.", "WhatsApp EN": "WhatsApp EN", "Email EN": "E-mail EN", "Your reminder draft will appear here.": "Votre brouillon de rappel s'affichera ici.", "📋 Copy reminder": "📋 Copier le rappel", "✅ Copied": "✅ Copié", "Load sample leads": "Charger des prospects d'exemple", "⬇ Export CSV": "⬇ Exporter (CSV)", "Clear pipeline": "Vider le pipeline", "Total leads": "Prospects au total", "🔥 Hot": "🔥 Chauds", "Warm": "Tièdes", "Cold": "Froids", "Viewings booked": "Visites réservées", "Pipeline dashboard": "Tableau de bord du pipeline", "Hot leads land in Qualified with a viewing booked, warm in Contacted, cold in New. Move leads forward as they progress.": "Les prospects chauds arrivent en « Qualifié » avec une visite réservée, les tièdes en « Contacté », les froids en « Nouveau ». Faites-les avancer au fil de leur parcours.", "Built by": "Créé par", "— AI automation & e-commerce specialist.": "— spécialiste en automatisation IA et e-commerce.", "Portfolio": "Portfolio", "New": "Nouveau", "Contacted": "Contacté", "Qualified": "Qualifié", "Viewing": "Visite", "Won": "Gagné", "🔥 Hot lead": "🔥 Prospect chaud", "Warm lead": "Prospect tiède", "Cold lead": "Prospect froid", "Strong buying budget": "Budget d'achat solide", "Realistic buying budget": "Budget d'achat réaliste", "Budget below most listings": "Budget inférieur à la plupart des biens", "No budget shared": "Budget non communiqué", "Strong rental budget": "Budget de location solide", "Realistic rental budget": "Budget de location réaliste", "Tight rental budget": "Budget de location serré", "Ready to move now": "Prêt à emménager dès maintenant", "Moving within a month": "Emménagement sous un mois", "Moving in 1–3 months": "Emménagement sous 1 à 3 mois", "Financing unclear": "Financement incertain", "Clear area + property type": "Quartier et type de bien bien définis", "Reachable contact details": "Coordonnées joignables", "Detailed message": "Message détaillé", "Book viewing today + send matches now": "Réserver la visite aujourd'hui + envoyer les biens dès maintenant", "Send matches, follow up in 24h": "Envoyer les biens, relancer sous 24 h", "Nurture with new listings weekly": "Entretenir le contact avec les nouveautés chaque semaine", "Matched properties": "Biens proposés", "No strong match in sample listings — send closest options and ask about flexibility.": "Aucun bien d'exemple ne correspond vraiment — envoyez les options les plus proches et demandez ses marges de flexibilité.", "📅 Viewing booked": "📅 Visite réservée", "No leads": "Aucun prospect", "Move →": "Avancer →", "Bright 3-Room Apartment, Anfa": "Appartement lumineux de 3 pièces, Anfa", "Modern 2-Room Apartment, Maârif": "Appartement moderne de 2 pièces, Maârif", "Sea-View Penthouse, Ain Diab": "Penthouse vue mer, Ain Diab", "Family Villa with Garden, Anfa": "Villa familiale avec jardin, Anfa", "Cosy Studio, Guéliz": "Studio cosy, Guéliz", "3-Room Apartment, Agdal": "Appartement de 3 pièces, Agdal", "Marina 2-Room Apartment, Dubai": "Appartement de 2 pièces à la Marina, Dubaï", "Downtown 3-Room Apartment, Dubai": "Appartement de 3 pièces au centre-ville, Dubaï", "Office Space, Maârif": "Bureaux, Maârif", "Balcony · Elevator · Parking": "Balcon · Ascenseur · Parking", "Furnished option · Near tramway": "Option meublée · Près du tramway", "Terrace · Ocean view · 2 parking": "Terrasse · Vue sur l'océan · 2 places de parking", "Garden · Pool · Quiet street": "Jardin · Piscine · Rue calme", "Furnished · City centre": "Meublé · Centre-ville", "Near schools · Sunny living room": "Près des écoles · Séjour ensoleillé", "Marina view · Gym · Pool": "Vue sur la marina · Salle de sport · Piscine", "Burj view · Concierge": "Vue sur le Burj · Conciergerie", "Meeting room · Fibre internet": "Salle de réunion · Fibre optique"}, "ar": {"Real Estate Lead +": "عملاء العقارات المحتملون +", "Viewing Automation": "التشغيل التلقائي للمعاينات", "A buyer or renter inquiry comes in — the workflow scores the lead hot, warm or cold, matches sample properties, books a viewing slot, and prepares a WhatsApp / email reminder in English and Arabic. No lead sits forgotten.": "يصل طلب شراء أو كراء — فيقيّم سير العمل العميل المحتمل (جاهز، مهتم أو بارد)، ويقترح عليه عقارات مناسبة، ويحجز موعد معاينة، ويجهّز تذكيراً عبر واتساب أو البريد الإلكتروني بالإنجليزية والعربية. لا عميل يُنسى.", "🏠 Live demo by Issam": "🏠 عرض حي من عصام", "Lead captured": "تم تسجيل العميل", "Scored": "تم التقييم", "Properties matched": "تمت مطابقة العقارات", "Viewing + reminder": "المعاينة + التذكير", "New lead": "عميل محتمل جديد", "Fill the inquiry like it arrived from a portal, Facebook, WhatsApp or your website — then run the automation.": "املأ الطلب كما لو وصل من بوابة عقارية أو فيسبوك أو واتساب أو موقعك — ثم فعّل التشغيل التلقائي.", "Full name": "الاسم الكامل", "Email / WhatsApp": "البريد الإلكتروني / واتساب", "I want to": "أرغب في", "Buy": "الشراء", "Rent": "الكراء", "Property type": "نوع العقار", "Apartment": "شقة", "Villa": "فيلا", "Studio": "استوديو", "Penthouse": "بنتهاوس", "Office": "مكتب", "Preferred area": "الحي المفضل", "Rooms": "الغرف", "Budget": "الميزانية", "Currency": "العملة", "Timeline": "الموعد", "Ready now": "جاهز الآن", "Within 1 month": "خلال شهر", "1–3 months": "من شهر إلى 3 أشهر", "Just browsing": "مجرد تصفح", "Financing": "التمويل", "Cash ready": "السيولة جاهزة", "Loan pre-approved": "القرض موافق عليه مسبقاً", "Loan not started": "لم يبدأ إجراءات القرض", "Not sure yet": "غير متأكد بعد", "Source": "المصدر", "Website": "الموقع الإلكتروني", "Property portal": "بوابة عقارية", "Referral": "توصية", "Viewing day": "يوم المعاينة", "Viewing time": "وقت المعاينة", "Message": "الرسالة", "Looking for a bright 3-room apartment near schools, ready to move this month.": "أبحث عن شقة مضيئة من 3 غرف قرب المدارس، جاهز للانتقال هذا الشهر.", "▶ Run automation": "▶ بدء التشغيل التلقائي", "Automation result": "نتيجة التشغيل التلقائي", "Score, matched properties, booked viewing and the reminder draft appear here.": "تظهر هنا النقاط والعقارات المقترحة والمعاينة المحجوزة ومسودة التذكير.", "Run the automation to score the lead, match properties and book the viewing.": "فعّل التشغيل التلقائي لتقييم العميل المحتمل ومطابقة العقارات وحجز المعاينة.", "WhatsApp EN": "واتساب EN", "Email EN": "البريد EN", "Your reminder draft will appear here.": "ستظهر مسودة التذكير هنا.", "📋 Copy reminder": "📋 نسخ التذكير", "✅ Copied": "✅ تم النسخ", "Load sample leads": "تحميل عملاء تجريبيين", "⬇ Export CSV": "⬇ تصدير CSV", "Clear pipeline": "إفراغ المسار", "Total leads": "إجمالي العملاء المحتملين", "🔥 Hot": "🔥 جاهزون", "Warm": "مهتمون", "Cold": "باردون", "Viewings booked": "المعاينات المحجوزة", "Pipeline dashboard": "لوحة متابعة المسار", "Hot leads land in Qualified with a viewing booked, warm in Contacted, cold in New. Move leads forward as they progress.": "العملاء الجاهزون يصلون إلى «مؤهل» مع معاينة محجوزة، والمهتمون إلى «تم التواصل»، والباردون إلى «جديد». حرّكهم إلى الأمام كلما تقدموا.", "Built by": "من إعداد", "— AI automation & e-commerce specialist.": "— متخصص في الأنظمة الذكية والتجارة الإلكترونية.", "Portfolio": "الأعمال", "New": "جديد", "Contacted": "تم التواصل", "Qualified": "مؤهل", "Viewing": "المعاينة", "Won": "تم الفوز", "🔥 Hot lead": "🔥 عميل جاهز للشراء", "Warm lead": "عميل مهتم", "Cold lead": "عميل بارد", "Strong buying budget": "ميزانية شراء قوية", "Realistic buying budget": "ميزانية شراء واقعية", "Budget below most listings": "الميزانية دون معظم العقارات المعروضة", "No budget shared": "لم يذكر الميزانية", "Strong rental budget": "ميزانية كراء قوية", "Realistic rental budget": "ميزانية كراء واقعية", "Tight rental budget": "ميزانية كراء محدودة", "Ready to move now": "جاهز للانتقال الآن", "Moving within a month": "الانتقال خلال شهر", "Moving in 1–3 months": "الانتقال خلال شهر إلى 3 أشهر", "Financing unclear": "التمويل غير واضح", "Clear area + property type": "حي ونوع عقار واضحان", "Reachable contact details": "بيانات تواصل يمكن الوصول إليها", "Detailed message": "رسالة مفصلة", "Book viewing today + send matches now": "حجز المعاينة اليوم + إرسال العقارات المناسبة الآن", "Send matches, follow up in 24h": "إرسال العقارات المناسبة والمتابعة خلال 24 ساعة", "Nurture with new listings weekly": "إبقاء التواصل بإرسال العروض الجديدة أسبوعياً", "Matched properties": "العقارات المقترحة", "No strong match in sample listings — send closest options and ask about flexibility.": "لا يوجد عقار تجريبي مطابق بقوة — أرسل أقرب الخيارات واسأل عن إمكانية المرونة.", "📅 Viewing booked": "📅 تم حجز المعاينة", "No leads": "لا عملاء", "Move →": "تقديم ←", "Bright 3-Room Apartment, Anfa": "شقة مضيئة من 3 غرف، أنفا", "Modern 2-Room Apartment, Maârif": "شقة عصرية من غرفتين، المعاريف", "Sea-View Penthouse, Ain Diab": "بنتهاوس بإطلالة بحرية، عين الذئاب", "Family Villa with Garden, Anfa": "فيلا عائلية بحديقة، أنفا", "Cosy Studio, Guéliz": "استوديو مريح، جيليز", "3-Room Apartment, Agdal": "شقة من 3 غرف، أكدال", "Marina 2-Room Apartment, Dubai": "شقة من غرفتين في المارينا، دبي", "Downtown 3-Room Apartment, Dubai": "شقة من 3 غرف في وسط المدينة، دبي", "Office Space, Maârif": "فضاء مكتبي، المعاريف", "Balcony · Elevator · Parking": "شرفة · مصعد · موقف سيارات", "Furnished option · Near tramway": "إمكانية التأثيث · قرب الترامواي", "Terrace · Ocean view · 2 parking": "تراس · إطلالة على المحيط · موقفان", "Garden · Pool · Quiet street": "حديقة · مسبح · شارع هادئ", "Furnished · City centre": "مؤثث · وسط المدينة", "Near schools · Sunny living room": "قرب المدارس · صالون مشمس", "Marina view · Gym · Pool": "إطلالة على المارينا · قاعة رياضة · مسبح", "Burj view · Concierge": "إطلالة على البرج · خدمة استقبال", "Meeting room · Fibre internet": "قاعة اجتماعات · إنترنت بالألياف البصرية"}},PATTERNS=[["^(New|Contacted|Qualified|Viewing|Won) \\((\\d+)\\)$", "@1 ($2)", "@1 ($2)"], ["^Next action: (.+) · Stage: (New|Contacted|Qualified|Viewing|Won)$", "Prochaine action : @1 · Étape : @2", "الإجراء التالي: @1 · المرحلة: @2"], ["^(.+) — (Rent|Buy) in (.+)$", "$1 — @2 à $3", "$1 — @2 في $3"], ["^(Rent|Buy) · (.+) · (\\d+) rooms$", "@1 · $2 · $3 pièces", "@1 · $2 · $3 غرف"], ["^(.+) · Score (\\d+)( 🔥)?$", "$1 · Score $2$3", "$1 · النقاط $2$3"], ["^(\\d+)% match$", "Correspondance $1 %", "تطابق $1%"], ["^📍 (.+) · (\\d+) rooms · (\\d+) m² · (.+)$", "📍 $1 · $2 pièces · $3 m² · @4", "📍 $1 · $2 غرف · $3 م² · @4"], ["^💰 (.+) / month · Ref (\\S+)$", "💰 $1 / mois · Réf. $2", "💰 $1 / شهرياً · المرجع $2"], ["^💰 (.+) · Ref (\\S+)$", "💰 $1 · Réf. $2", "💰 $1 · المرجع $2"], ["^(.+) at (.+) — reminder draft ready below \\(EN / عربي\\)\\.$", "$1 à $2 — brouillon de rappel prêt ci-dessous (EN / عربي).", "$1 على الساعة $2 — مسودة التذكير جاهزة أدناه (EN / عربي)."], ["^Date to confirm at (.+) — reminder draft ready below \\(EN / عربي\\)\\.$", "Date à confirmer à $1 — brouillon de rappel prêt ci-dessous (EN / عربي).", "التاريخ بانتظار التأكيد على الساعة $1 — مسودة التذكير جاهزة أدناه (EN / عربي)."]],SUBS=[],META={"en": {"title": "Real Estate Lead + Viewing Automation — Issam", "desc": "Real estate lead scoring, property matching, viewing booking and WhatsApp/email reminders in English and Arabic. Built by Issam, AI automation & e-commerce specialist.", "langLabel": "Language"}, "fr": {"title": "Prospects immobiliers + visites automatisées — Issam", "desc": "Évaluation des prospects immobiliers, proposition de biens adaptés, réservation de visites et rappels WhatsApp/e-mail en anglais et en arabe. Créé par Issam, spécialiste en automatisation IA et e-commerce.", "langLabel": "Langue"}, "ar": {"title": "عملاء العقارات المحتملون + التشغيل التلقائي للمعاينات — عصام", "desc": "تقييم العملاء المحتملين في العقارات، ومطابقة العقارات، وحجز المعاينات، وتذكيرات واتساب والبريد الإلكتروني بالإنجليزية والعربية. من إعداد عصام، متخصص الأنظمة الذكية والتجارة الإلكترونية.", "langLabel": "اللغة"}},EXCLUDE=["#draft"],PLACEHOLDERS={"draft": "Your reminder draft will appear here."};
+var cur='en',origMap=new WeakMap(),setMap=new WeakMap(),attrOrig=new WeakMap(),attrEls=[];
+function dict(l){return I18N[l]||{}}
+function sub(l,s){return dict(l)[s]||s}
+function translate(l,key){
+  if(l==='en')return key;
+  var d=dict(l);
+  if(d[key])return d[key];
+  for(var i=0;i<PATTERNS.length;i++){
+    var p=PATTERNS[i],m=key.match(new RegExp(p[0]));
+    if(m){
+      var tpl=(l==='fr'?p[1]:p[2]);
+      var out=tpl.replace(/([@$])(\d)/g,function(_,kind,n){
+        var v=m[+n]||'';
+        return kind==='@'?sub(l,v):v;
+      });
+      return applySubs(l,out);
+    }
+  }
+  return applySubs(l,key);
+}
+function applySubs(l,s){
+  if(l==='en')return s;
+  var out=s;
+  SUBS.forEach(function(pair){var from=pair[0],to=(l==='fr'?pair[1]:pair[2]);if(to&&out.indexOf(from)>-1)out=out.split(from).join(to);});
+  return out;
+}
+function excluded(el){
+  if(!el)return true;
+  if(el.closest('script,style,.lang'))return true;
+  for(var i=0;i<EXCLUDE.length;i++){if(el.closest(EXCLUDE[i]))return true;}
+  return false;
+}
+function applyNode(n){
+  var p=n.parentElement;
+  if(!p||excluded(p))return;
+  var raw=n.nodeValue;
+  if(!raw||!raw.trim())return;
+  var orig;
+  if(origMap.has(n)&&(raw===origMap.get(n)||raw===setMap.get(n))){orig=origMap.get(n);}
+  else{orig=raw;origMap.set(n,orig);}
+  var key=orig.trim().replace(/\s+/g,' ');
+  var lead=orig.match(/^\s*/)[0],tail=orig.match(/\s*$/)[0];
+  var val=lead+translate(cur,key)+tail;
+  if(n.nodeValue!==val)n.nodeValue=val;
+  setMap.set(n,val);
+}
+function applyAttrs(root){
+  var els=(root&&root.querySelectorAll)?root.querySelectorAll('[placeholder],[aria-label],[alt],[title]'):[];
+  var list=[].slice.call(els);
+  if(root&&root.getAttribute&&(root.getAttribute('placeholder')||root.getAttribute('aria-label')||root.getAttribute('alt')))list.push(root);
+  list.forEach(function(el){
+    if(el.closest&&el.closest('.lang'))return;
+    ['placeholder','aria-label','alt','title'].forEach(function(a){
+      var v=el.getAttribute&&el.getAttribute(a);
+      if(!v||!v.trim())return;
+      var store=attrOrig.get(el);
+      if(!store){store={};attrOrig.set(el,store);attrEls.push(el);}
+      if(!(a in store)||(v!==store[a]&&v!==store[a+'__set']))store[a]=v;
+      var nv=translate(cur,store[a].trim().replace(/\s+/g,' '));
+      el.setAttribute(a,nv);store[a+'__set']=nv;
+    });
+  });
+}
+function applyAll(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(applyNode);
+  applyAttrs(document.body);
+  Object.keys(PLACEHOLDERS).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var en=PLACEHOLDERS[id];
+    var variants=[en,translate('fr',en),translate('ar',en)];
+    if(variants.indexOf(el.textContent.trim())>-1)el.textContent=translate(cur,en);
+  });
+}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==='characterData')applyNode(m.target);
+    m.addedNodes&&m.addedNodes.forEach(function(n){
+      if(n.nodeType===3)applyNode(n);
+      else if(n.nodeType===1){
+        var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);
+        while(w.nextNode())applyNode(w.currentNode);
+        applyAttrs(n);
+      }
+    });
+  });
+  observe();
+});
+function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true});}
+var origTitle=document.title;
+var metaEls={};
+['description','og:title','og:description'].forEach(function(name){
+  var el=document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]');
+  if(el)metaEls[name]={el:el,orig:el.getAttribute('content')};
+});
+function setLang(l,push){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  observer.disconnect();
+  applyAll();
+  if(typeof window.__zedkaRerender==='function'){try{window.__zedkaRerender();}catch(e){}applyAll();}
+  try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  applyAll();
+  var m=META[l];
+  if(m){
+    document.title=m.title||origTitle;
+    if(metaEls['description']&&m.desc)metaEls['description'].el.setAttribute('content',m.desc);
+    if(metaEls['og:title']&&m.ogTitle)metaEls['og:title'].el.setAttribute('content',m.ogTitle);
+    if(metaEls['og:description']&&m.ogDesc)metaEls['og:description'].el.setAttribute('content',m.ogDesc);
+    var sw=document.querySelector('.lang');if(sw&&m.langLabel)sw.setAttribute('aria-label',m.langLabel);
+  }
+  document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.dataset.sitelang===l?'true':'false');
+  });
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
+  observe();
+}
+document.querySelectorAll('option').forEach(function(o){
+  if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent.trim());
+});
+document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.sitelang,true);});
+});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start,false);
+})();
 </script>
 </body>
 </html>
